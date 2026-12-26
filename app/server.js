@@ -75,7 +75,7 @@ async function arr(url, key, p) {
 
 const poster = (images) => {
   const img = (images || []).find((i) => i.coverType === 'poster');
-  const u = img && (img.remoteUrl || '');
+  const u = (img && img.remoteUrl) || ''; // título só anunciado pode vir sem pôster
   // TMDB entrega o original (pesado); w342 basta para o card
   return u.replace('/t/p/original/', '/t/p/w342/');
 };
